@@ -16,7 +16,7 @@ async function bootstrap() {
   startLivePulse(io);
 
   httpServer.listen(config.PORT, () => {
-    console.log(`PulsePlay API + WebSocket on :${config.PORT}`);
+    console.log(`PulsePlay Arena API + WebSocket on :${config.PORT}`);
   });
 }
 

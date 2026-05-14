@@ -1,6 +1,6 @@
 import mongoose, { Schema, Document, Types } from 'mongoose';
 
-export type NotificationType = 'poll' | 'moment' | 'social' | 'system';
+export type NotificationType = 'poll' | 'moment' | 'social' | 'system' | 'arena';
 
 export interface INotification extends Document {
   userId: Types.ObjectId;
@@ -16,7 +16,7 @@ const notificationSchema = new Schema<INotification>(
     userId: { type: Schema.Types.ObjectId, ref: 'User', required: true, index: true },
     title: { type: String, required: true, maxlength: 200 },
     body: { type: String, required: true, maxlength: 2000 },
-    type: { type: String, enum: ['poll', 'moment', 'social', 'system'], default: 'system' },
+    type: { type: String, enum: ['poll', 'moment', 'social', 'system', 'arena'], default: 'system' },
     read: { type: Boolean, default: false, index: true },
     meta: { type: Schema.Types.Mixed },
   },

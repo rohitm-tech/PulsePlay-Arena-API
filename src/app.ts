@@ -17,6 +17,7 @@ import chatRoutes from './modules/chat/chat.routes';
 import aiRoutes from './modules/ai/ai.routes';
 import featuresRoutes from './modules/features/features.routes';
 import adminRoutes from './modules/admin/admin.routes';
+import arenaRoutes from './modules/arena/arena.routes';
 
 const app = express();
 
@@ -27,7 +28,7 @@ function countRouterHandlers(r: { stack?: { route?: unknown }[] }): number {
 const swaggerSpec = swaggerJsdoc({
   definition: {
     openapi: '3.0.0',
-    info: { title: 'PulsePlay API', version: '1.0.0' },
+    info: { title: 'PulsePlay Arena API', version: '2.0.0' },
     servers: [{ url: `http://localhost:${config.PORT}` }],
   },
   apis: ['./src/modules/**/*.ts'],
@@ -50,7 +51,7 @@ app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 app.get('/health', (_req, res) => {
   res.json({
     ok: true,
-    service: 'pulseplay-backend',
+    service: 'pulseplay-arena-backend',
     /** If `users` or `features` is 0, this process did not load those routers — restart the backend. */
     routers: {
       users: countRouterHandlers(userRoutes as unknown as { stack?: { route?: unknown }[] }),
@@ -68,6 +69,7 @@ app.use('/api/chat', chatRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/features', featuresRoutes);
 app.use('/api/admin', adminRoutes);
+app.use('/api/arena', arenaRoutes);
 
 app.use((_req, res) => {
   res.status(404).json({ success: false, message: 'Not found' });
